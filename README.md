@@ -5,6 +5,16 @@
 > Web 前端课程项目 · 选题：生物医学工程 / 个人健康数据可视化
 > 演示地址（本地）：`http://127.0.0.1:8000`
 
+## 0. 先看这里：三种获取方式
+
+| 方式 | 入口 | 说明 |
+| --- | --- | --- |
+| 源码仓库 | <https://github.com/ming-shisan/health-metrics-lab> | 本仓库，clone 后按第 4 节运行 |
+| Windows 便携版 exe | [Releases · v1.0.0](https://github.com/ming-shisan/health-metrics-lab/releases/tag/v1.0.0) | 72 MB，双击即用，不需要装 Node / Python |
+| 网页版 | 本地 `python serve.py` | 见第 4.5 节 |
+
+exe 直链：<https://github.com/ming-shisan/health-metrics-lab/releases/download/v1.0.0/HealthMetricsLab-1.0.0-portable.exe>
+
 ---
 
 ## 1. 功能一览
@@ -261,6 +271,8 @@ npm run electron:build
 ```
 
 产物在 `release/HealthMetricsLab-1.0.0-portable.exe`（约 72 MB），双击即用，不需要安装。
+
+打包好的这个 exe 已经上传到仓库的 [Release v1.0.0](https://github.com/ming-shisan/health-metrics-lab/releases/tag/v1.0.0) 作为附件（`release/` 目录本身被 `.gitignore` 忽略，不进代码历史，避免仓库臃肿）。
 
 打包时的两个坑（本项目已处理）：
 
