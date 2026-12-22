@@ -37,7 +37,8 @@
     "win": {
       "target": [
         "portable"
-      ]
+      ],
+      "signAndEditExecutable": false
     },
     "portable": {
       "artifactName": "HealthMetricsLab-${version}-portable.exe"

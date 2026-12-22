@@ -260,7 +260,21 @@ npm install --save-dev electron electron-builder
 npm run electron:build
 ```
 
-产物在 `release/HealthMetricsLab-1.0.0-portable.exe`，双击即用，不需要安装。
+产物在 `release/HealthMetricsLab-1.0.0-portable.exe`（约 72 MB），双击即用，不需要安装。
+
+打包时的两个坑（本项目已处理）：
+
+1. **`Cannot create symbolic link`**：electron-builder 解压 `winCodeSign` 时要把 macOS 的 `.dylib` 软链接建到 Windows 上，普通用户没权限就会报错。
+   解决：`package.json` 里设置 `"win": { "signAndEditExecutable": false }`，跳过签名与图标改写（代价是 exe 用 Electron 默认图标）。
+2. **Windows 智能应用控制（Smart App Control）拦截**：未签名的自建 exe 首次运行可能被提示「应用程序控制策略已阻止此文件」。
+   解决：设置 → 隐私和安全性 → Windows 安全中心 → 应用和浏览器控制 → 智能应用控制，把它关掉；或右键 exe → 属性 → 勾选「解除锁定」。签名需要代码签名证书，课程项目不必。
+
+国内网络建议打包前先设置镜像，否则会卡在下载 Electron：
+
+```powershell
+$env:ELECTRON_MIRROR = "https://npmmirror.com/mirrors/electron/"
+$env:ELECTRON_BUILDER_BINARIES_MIRROR = "https://npmmirror.com/mirrors/electron-builder-binaries/"
+```
 
 开发时想在 Electron 窗口里调页面：
 
